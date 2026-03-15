@@ -20,7 +20,7 @@ graph TD
     UI[Next.js Frontend] <-->|REST & WebSockets| GW[FastAPI Gateway]
     GW <-->|Audio/Commands| CH[Chairman Handler]
     CH <-->|WebRTC/Sockets| VP[LiveKit Voice Pipeline]
-    VP <-->|LiveKit: AWS Sonic STT/TTS (Gemini Voice fallback)| AI[Agent Array]
+    VP <-->|"LiveKit: AWS Sonic STT/TTS (Gemini Voice fallback)"| AI[Agent Array]
     AI <-->|OpenAI SDK| ZAI[AI Models]
     
     subgraph "AI Agent Array (Cloud Run)"
