@@ -20,7 +20,7 @@ graph TD
     UI[Next.js Frontend] <-->|REST & WebSockets| GW[FastAPI Gateway]
     GW <-->|Audio/Commands| CH[Chairman Handler]
     CH <-->|WebRTC/Sockets| VP[LiveKit Voice Pipeline]
-    VP <-->|ElevenLabs STT/TTS| AI[Agent Array]
+    VP <-->|LiveKit: AWS Sonic STT/TTS (Gemini Voice fallback)| AI[Agent Array]
     AI <-->|OpenAI SDK| ZAI[AI Models]
     
     subgraph "AI Agent Array (Cloud Run)"
@@ -105,10 +105,10 @@ sequenceDiagram
     
     Note over F,A: 3. Audio & Voice Pipeline
     F->>GW: Chairman Mic Audio
-    GW->>A: LiveKit STT (ElevenLabs)
+    GW->>A: LiveKit STT (AWS Sonic / Gemini Voice)
     A->>ZAI: Prompt AI model
     ZAI-->>A: Text Response
-    A->>GW: LiveKit TTS (ElevenLabs)
+    A->>GW: LiveKit TTS (AWS Sonic / Gemini Voice)
     GW-->>F: Voice Audio + Active Speaker Sync
 ```
 
@@ -133,11 +133,11 @@ Because crisis agents (e.g., Legal, PR, Military) and the "World Agent" act auto
 
 **Mechanism:** WebSockets and LiveKit (WebRTC).
 **Purpose:**
-The most complex interaction layer, designed to handle bidirectional voice streams between the user and the AI array using LiveKit and ElevenLabs.
+The most complex interaction layer, designed to handle bidirectional voice streams between the user and the AI array using the **LiveKit SDK** with **AWS Sonic** (primary) and **Gemini Voice** (fallback).
 
 * **Client-to-Server:** The Next.js frontend captures the Chairman's microphone hardware, encodes the audio, and streams it via WebSocket directly to the `chairman_audio_ws.py` router on the backend.
-* **Backend Transcription & Routing:** The backend receives the chunked audio, pipes it to ElevenLabs for STT (Speech-to-Text). The transcript is then sent to the AI model API for intent reasoning, determining *which* AI agent should react, and triggering their specific logic loop.
-* **Server-to-Client Audio:** Once an agent determines their response, the text is synthesized into ultra-realistic speech using ElevenLabs TTS. This generated audio is then piped back to the frontend (either via LiveKit rooms or direct binary WebSocket chunks).
+* **Backend Transcription & Routing:** The backend receives the chunked audio, pipes it to AWS Sonic (or Gemini Voice fallback) for STT (Speech-to-Text) via LiveKit. The transcript is then sent to the AI model API for intent reasoning, determining *which* AI agent should react, and triggering their specific logic loop.
+* **Server-to-Client Audio:** Once an agent determines their response, the text is synthesized into speech using AWS Sonic TTS (or Gemini Voice fallback). This generated audio is then piped back to the frontend via LiveKit rooms or direct binary WebSocket chunks.
 * **Active Speaker Gating:** To prevent chaotic "voice leakage" where multiple AIs talk simultaneously, the architecture enforces strict turn-based speaking locks. The backend emits active-speaker tokens, ensuring the frontend's audio player drops chunk overlaps and mutes inactive components.
 
 ---

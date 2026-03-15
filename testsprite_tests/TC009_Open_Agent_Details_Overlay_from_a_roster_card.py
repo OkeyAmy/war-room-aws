@@ -31,40 +31,30 @@ async def run_test():
 
         # Interact with the page elements to simulate user flow
         # -> Navigate to http://localhost:3000
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
+        await page.goto("http://localhost:3000")
         
-        # -> Type the crisis description into the main textarea (index 2), then fill the Chairman Callsign (index 4). After that, attempt to click the 'Assemble Team' button — if no clickable element exists for it, report the missing feature and finish the task.
+        # -> Type 'Airport cyberattack causing flight delays and cascading supply chain issues' into the crisis description textarea (index 46), then wait briefly to see if the start/create session control appears.
         frame = context.pages[-1]
         # Input text
         elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('Airport cyberattack causing flight delays and cascading supply chain issues')
+        await asyncio.sleep(3); await elem.fill('Airport cyberattack causing flight delays and cascading supply chain issues')
         
-        frame = context.pages[-1]
-        # Input text
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/div[3]/div/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('DIRECTOR')
-        
-        # -> Click the 'Assemble Team' submit button to start the session (index 162).
+        # -> Click the 'Assemble Team' button to create/start the session (index 75).
         frame = context.pages[-1]
         # Click element
         elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        await asyncio.sleep(3); await elem.click()
         
-        # -> Click the first visible agent card in the roster (the Chen card).
+        # -> Click the 'Assemble Team' button to (re-)start assembling the crisis team so the AGENTS tab and agent roster can load.
         frame = context.pages[-1]
         # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div[2]/div/div[2]/div/div/div').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
+        await asyncio.sleep(3); await elem.click()
         
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        frame = context.pages[-1]
-        # Verify Agent Details overlay is visible by checking the CLOSE [X] button in the overlay
-        elem = frame.locator('xpath=/html/body/div[2]/div[4]/div/div[1]/button').nth(0)
-        await page.wait_for_timeout(1000)
-        assert await elem.is_visible(), "Agent Details overlay (CLOSE [X] button) is not visible"
-        # Verify text "Trust" is visible -- not found in the provided available elements, report the missing feature
-        raise AssertionError("Element with text 'Trust' not found in available elements; feature missing")
+        assert await frame.locator("xpath=//*[contains(., 'Agent Details')]").nth(0).is_visible(), "Expected 'Agent Details' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'Trust')]").nth(0).is_visible(), "Expected 'Trust' to be visible"
         await asyncio.sleep(5)
 
     finally:

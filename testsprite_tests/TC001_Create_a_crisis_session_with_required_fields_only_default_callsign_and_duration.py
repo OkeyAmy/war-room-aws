@@ -30,41 +30,32 @@ async def run_test():
         page = await context.new_page()
 
         # Interact with the page elements to simulate user flow
+ 
         # -> Navigate to http://localhost:3000
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
-        
-        # -> Type the crisis description into the large crisis description textarea (index 2).
+        await page.goto("http://localhost:3000")
+        # -> Enter a valid crisis description and chairman callsign, then click the Assemble Team control to advance to the assembling phase (using default session duration), and wait for the UI to transition.
         frame = context.pages[-1]
         # Input text
         elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('A major cyberattack has shut down the national power grid; hospitals and water systems are failing.')
-        
-        # -> Click the 'Assemble Team' button (index 162) to submit the crisis and begin assembling; then wait for the assembling phase to proceed.
+        await asyncio.sleep(3); await elem.fill('Hostile drone swarm attacking downtown marketplace; multiple civilian casualties expected. Immediate evacuation and neutralization required. Coordinate air-and-ground response, prioritize civilian safety and medical triage.')
+        frame = context.pages[-1]
+        # Input text
+        elem = frame.locator('xpath=/html/body/div[2]/div/form/div[3]/div/div/input').nth(0)
+        await asyncio.sleep(3); await elem.fill('DIRECTOR')
+        # -> Click the Assemble Team button (index 163) using the visible submit button, then wait 2 seconds for the UI to transition and verify arrival in the war room.
         frame = context.pages[-1]
         # Click element
         elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
+        await asyncio.sleep(3); await elem.click()
+        # -> Click the Assemble Team button (index 580) to attempt to transition to the war room, then wait 2 seconds and verify whether the war room loaded.
+        frame = context.pages[-1]
+        # Click element
+        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
+        await asyncio.sleep(3); await elem.click()
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        # -> Final assertions appended to the current test code
-        frame = context.pages[-1]
-        
-        # Verify the page URL contains the war room path
-        assert "/war-room/" in frame.url
-        
-        # Verify the 'AGENTS' tab/button is visible (use exact xpath from available elements)
-        agents_btn = frame.locator('xpath=/html/body/div[2]/div[2]/div[1]/div[1]/div/button[1]')
-        await agents_btn.wait_for(state='visible', timeout=5000)
-        assert await agents_btn.is_visible()
-        
-        # Check for earlier-step features that are not present in the current available elements list
-        missing = []
-        missing.append("Describe your crisis. Anything. Real or fictional.")  # landing textarea placeholder not present in available elements
-        missing.append("Chairman Callsign")  # chairman callsign input not present in available elements
-        missing.append("Assembling your crisis team...")  # assembling/loading text not present in available elements
-        if missing:
-            raise AssertionError("Missing expected features/elements: " + ", ".join(missing) + ". Marking task done.")
+        current_url = await frame.evaluate("() => window.location.href")
+        assert '/war-room' in current_url
         await asyncio.sleep(5)
 
     finally:

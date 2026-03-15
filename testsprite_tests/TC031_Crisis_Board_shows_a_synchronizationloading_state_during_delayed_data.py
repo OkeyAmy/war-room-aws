@@ -30,37 +30,20 @@ async def run_test():
         page = await context.new_page()
 
         # Interact with the page elements to simulate user flow
- 
         # -> Navigate to http://localhost:3000
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
-        # -> Fill the crisis description textarea and submit (trigger 'Assemble Team') to open the Crisis Board so the board can be observed for a loading/synchronizing message when feed/board data is delayed.
+        await page.goto("http://localhost:3000")
+        
+        # -> Type the crisis description into the textarea (index 46), then scroll down to reveal the Start/Create Session button.
         frame = context.pages[-1]
         # Input text
         elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('Power grid outage across multiple regions — test feed reconnection and loading/synchronizing behavior.')
-        # -> Set Chairman Callsign to 'None' (user-corrected value) then trigger the Assemble Team control programmatically (JS click). After triggering, wait for the board to render and then search the page for any loading/synchronizing/reconnecting message indicating delayed feed data.
-        frame = context.pages[-1]
-        # Input text
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/div[3]/div/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('None')
+        await asyncio.sleep(3); await elem.fill('Severe flooding with communications outages and intermittent connectivity')
+        
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        # Verify the crisis description textarea still contains the entered crisis description
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/div[1]/textarea').nth(0)
-        val = await elem.input_value()
-        assert 'Power grid outage across multiple regions — test feed reconnection and loading/synchronizing behavior.' in val
-        # Verify the Chairman Callsign input contains the expected value (reflects the current field state)
-        chair = frame.locator('xpath=/html/body/div[2]/div/form/div[3]/div/div[1]/input').nth(0)
-        chair_val = await chair.input_value()
-        assert chair_val == 'NoneTab, Tab, Enter'
-        # Verify the file input retains the uploaded file path (fakepath shown by browsers)
-        file_input = frame.locator('xpath=/html/body/div[2]/div/form/div[2]/input').nth(0)
-        file_val = await file_input.get_attribute('value')
-        assert file_val == r'C:\fakepath\intel.txt'
-        # Verify the session duration range input value is set to 30
-        range_input = frame.locator('xpath=/html/body/div[2]/div/form/div[3]/div/div[2]/input').nth(0)
-        range_val = await range_input.input_value()
-        assert range_val == '30'
+        assert await frame.locator("xpath=//*[contains(., 'Assembling')]").nth(0).is_visible(), "Expected 'Assembling' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'Crisis Board')]").nth(0).is_visible(), "Expected 'Crisis Board' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'Synchronizing')]").nth(0).is_visible(), "Expected 'Synchronizing' to be visible"
         await asyncio.sleep(5)
 
     finally:

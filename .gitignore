@@ -46,6 +46,7 @@ demo/
 .testsprite/
 testsprite_tests/tmp/prd_files
 testsprite_tests/tmp/mcp.log
+testsprite_tests/tmp/config.json
 
 # Demos & Presentations
 pitch/

@@ -31,20 +31,20 @@ async def run_test():
 
         # Interact with the page elements to simulate user flow
         # -> Navigate to http://localhost:3000
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
+        await page.goto("http://localhost:3000")
         
-        # -> Type the crisis description into the crisis textarea (element index 2).
+        # -> Attempt to click the Start/Create Session button to begin the War Room session. If the control is not present, report the missing feature and finish the test.
         frame = context.pages[-1]
         # Input text
         elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('City-wide chemical spill near central station with rising panic')
+        await asyncio.sleep(3); await elem.fill('City-wide chemical spill near central station with rising panic')
         
-        # -> Click the 'Assemble Team' button (element index 177) to begin assembling the team and transition to the war-room.
+        # --> Assertions to verify final state
         frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
+        assert await frame.locator("xpath=//*[contains(., 'Assembling')]").nth(0).is_visible(), "Expected 'Assembling' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'Crisis Board')]").nth(0).is_visible(), "Expected 'Crisis Board' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'AGREED DECISIONS')]").nth(0).is_visible(), "Expected 'AGREED DECISIONS' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'OPEN CONFLICTS')]").nth(0).is_visible(), "Expected 'OPEN CONFLICTS' to be visible"
         await asyncio.sleep(5)
 
     finally:

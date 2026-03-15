@@ -30,49 +30,21 @@ async def run_test():
         page = await context.new_page()
 
         # Interact with the page elements to simulate user flow
- 
         # -> Navigate to http://localhost:3000
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
-        # -> Fill the 'Describe your crisis' textarea (index 44) to enable the Assemble Team button, then wait briefly for the UI to update so the Assemble Team control may become an interactive element.
+        await page.goto("http://localhost:3000")
+        
+        # -> Type the crisis description into the textarea (index 46).
         frame = context.pages[-1]
         # Input text
         elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('Test crisis: simulated city-wide power outage impacting critical infrastructure. This is a test description to enable Assemble Team.')
-        # -> Click the 'Assemble Team' button (index 73). After clicking, wait for the UI to update and verify the left AGENTS panel shows agent cards with name, role, status, and trust score. If the AGENTS panel does not appear, retry the assemble process up to 3 times.
-        frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        # -> Click the 'Error details' summary (index 411) to expand and read error information, then wait briefly for any new UI elements to appear (e.g., retry button or stack trace).
-        frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div/div[2]/details/summary').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        # -> Navigate to http://localhost:3000 to load the application, wait for the page to render, then continue with the assemble flow (fill description if necessary, click 'Assemble Team', wait for war room, verify AGENTS panel).
-        await page.goto("http://localhost:3000", wait_until="commit", timeout=10000)
-        # -> Fill the 'Describe your crisis' textarea (index 622) with the test description to enable the Assemble Team control, then wait briefly for the UI to update so the Assemble Team button becomes an interactive element.
-        frame = context.pages[-1]
-        # Input text
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/div/textarea').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('Test crisis: simulated city-wide power outage impacting critical infrastructure. This is a test description to enable Assemble Team.')
-        # -> Click the 'Assemble Team' button (index 651), wait for the war room to finish assembling, then verify the left AGENTS panel shows agent cards with name, role, status, and trust score. If an error occurs, retry the assemble flow up to the remaining attempts.
-        frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        # -> Click the 'Assemble Team' button (index 980), wait 5 seconds for assembling to complete, then check for the left AGENTS panel and verify agent cards show name, role, status, and trust score. If the panel does not appear, retry the assemble flow (one retry remaining).
-        frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        # -> Click the 'Assemble Team' button (index 1095) as the final retry, wait 5 seconds for the war room to assemble, then check the page for the left AGENTS panel and verify agent cards show name, role, status, and trust score. If assembly fails again, report failure.
-        frame = context.pages[-1]
-        # Click element
-        elem = frame.locator('xpath=/html/body/div[2]/div/form/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        await asyncio.sleep(3); await elem.fill('Regional power grid failure with civil unrest and misinformation')
+        
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        await expect(frame.locator('text=AGENTS').first).to_be_visible(timeout=3000)
+        assert await frame.locator("xpath=//*[contains(., 'Assembling')]").nth(0).is_visible(), "Expected 'Assembling' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'AGENTS')]").nth(0).is_visible(), "Expected 'AGENTS' to be visible"
+        assert await frame.locator("xpath=//*[contains(., 'Trust')]").nth(0).is_visible(), "Expected 'Trust' to be visible"
+        assert await frame.locator("xpath=//*[contains(., '%')]").nth(0).is_visible(), "Expected '%' to be visible"
         await asyncio.sleep(5)
 
     finally:
