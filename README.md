@@ -182,28 +182,10 @@ Required keys:
 - `LIVEKIT_API_KEY`
 - `LIVEKIT_API_SECRET`
 
-## Demo Flow
+## Contributing
 
-For the strongest hackathon demo, show this sequence:
+Issues and PRs are welcome. Keep changes aligned with the `Speechmatics + LiveKit + OpenAI` voice-first runtime.
 
-1. Start with a clean war room.
-2. Speak a crisis scenario out loud.
-3. Let the system assemble the specialist team.
-4. Show live transcript + immediate agent response.
-5. Force disagreement between legal, comms, and operations.
-6. Trigger an escalation event.
-7. Show the crisis board update in real time.
-8. End with a clear executive decision or response package.
+## License
 
-That tells a stronger story than “here is a dashboard.”
-
-## What Makes This Competitive
-
-- The user experience is memorable because it is voice-first and multi-agent.
-- The system has a strong enterprise narrative, not just technical novelty.
-- Speechmatics is used in the core control loop, which matters for sponsor judging.
-- The architecture is explainable enough for judges and technical enough for engineers.
-
-## Status
-
-The repo is currently organized to present a coherent `Speechmatics + LiveKit + OpenAI` submission story across config, docs, architecture, and runtime entrypoints.
+TBD
