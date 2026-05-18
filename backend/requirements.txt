@@ -1,0 +1,18 @@
+# WAR ROOM Backend Dependencies
+openai
+boto3
+google-cloud-firestore
+google-cloud-pubsub
+fastapi
+uvicorn[standard]
+websockets
+pydantic
+pydantic-settings
+python-dotenv
+livekit-agents[speechmatics,openai,silero]==1.4.2
+livekit-plugins-aws[realtime]
+livekit-plugins-google
+
+# Testing
+pytest
+pytest-asyncio

@@ -1,0 +1,18 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:3000",
+  "executionArgs": {
+    "projectName": "war_room_zai",
+    "projectPath": "/home/okey/Desktop/Projects/war_room_aws,
+    "testIds": [],
+    "additionalInstruction": "",
+    "serverMode": "development",
+    "envs": {
+      "API_KEY": "sk-user-UT0Fb0T3qmaU_ZK0K4ssTUU511H4u-ckCaxtfUhkDLkgrKKp6OjbkudTINVBP1Q3Lcv_l_ijCRRXI1xkQKwTR_cLNT7J2xcpYbu7dvKBMQq3UOwRAHesgGGFh5dS-XrlYOk"
+    }
+  },
+  "serverPort": 33345,
+  "proxy": "http://e55e7024-750f-4ae4-a7a5-36af33f5cbf2:v2gmdUXRNBwNayDQWC858SScUuNEB6Sd@tun.testsprite.com:8080"
+}

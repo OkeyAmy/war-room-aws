@@ -1,0 +1,2546 @@
+[
+  {
+    "id": "TC001",
+    "title": "Create a crisis session with default chairman and default duration",
+    "description": "Verifies a user can enter a valid crisis description, submit, see the assembling screen, and arrive in the war room.",
+    "category": "Create Crisis Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Citywide blackout with signs of coordinated cyber sabotage; hospitals and transit are failing.\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Chairman Callsign\" input is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Session Duration\" slider is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page to load (allow up to 90 seconds)"
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Create a crisis session with a custom chairman callsign",
+    "description": "Verifies the chairman callsign can be changed from the default before assembling the team.",
+    "category": "Create Crisis Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"A chemical spill is spreading through the river delta and threatening drinking water for multiple towns.\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Chairman Callsign\" input is visible"
+      },
+      {
+        "type": "action",
+        "description": "Fill \"FALCON\" into the \"Chairman Callsign\" field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page to load (allow up to 90 seconds)"
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Create a crisis session after adjusting the session duration slider",
+    "description": "Verifies the session duration control can be adjusted before submission and the session still assembles successfully.",
+    "category": "Create Crisis Session",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"A fast-moving wildfire is approaching a major suburb; evacuation routes are congested and communications are unstable.\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Session Duration\" slider is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the \"Session Duration\" slider track toward the right to increase the duration"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"min\" is visible near the session duration control"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page to load (allow up to 90 seconds)"
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Validation: Assemble Team stays disabled for crisis text under 10 characters",
+    "description": "Verifies short input prevents submission and no assembling screen appears until the crisis text meets the minimum length.",
+    "category": "Create Crisis Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Too short\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Assemble Team\" button is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is not visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \" - now extended to be well over ten characters.\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "UI reveal: chairman callsign and duration controls appear only after 10+ characters",
+    "description": "Verifies that optional controls are hidden initially and become visible after the minimum crisis text length is reached.",
+    "category": "Create Crisis Session",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Chairman Callsign\" input is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Session Duration\" slider is not visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"A\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Chairman Callsign\" input is not visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \" multi-agency response needed\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Chairman Callsign\" input is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Session Duration\" slider is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Double-submit prevention: Assemble Team does not allow rapid repeated clicks during assembling",
+    "description": "Verifies that once assembling starts, the user cannot start a second submission from the landing page state.",
+    "category": "Create Crisis Session",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"A hostile drone swarm is detected near critical infrastructure; identify intent and coordinate defenses.\" into the large crisis description textarea with placeholder \"Describe your crisis. Anything. Real or fictional.\""
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Assemble Team\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling your crisis team...\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page to load (allow up to 90 seconds)"
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "View agent roster in AGENTS tab after session is created",
+    "description": "Verifies the left AGENTS tab shows agent cards with visible name/role/status/trust score after a new session finishes assembling.",
+    "category": "War Room Agent Roster",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"City-wide blackout with civil unrest and hospital failures\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"AGENTS tab\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"%\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "Open Agent Details Overlay from an agent card",
+    "description": "Verifies selecting an agent from the roster opens the Agent Details Overlay.",
+    "category": "War Room Agent Roster",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Major flood causing evacuations and supply shortages\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible agent card in the left roster"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Agent Details\" overlay is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Trust\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"%\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Agent Details Overlay displays key fields (name, role, trust)",
+    "description": "Verifies the Agent Details Overlay shows the selected agent’s character name, role title, and trust score.",
+    "category": "War Room Agent Roster",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Coordinated cyberattack disrupting emergency communications\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on any visible agent card in the left roster"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Agent Details\" overlay is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent name\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"role title\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "Agent Details Overlay shows public positions section",
+    "description": "Verifies the selected agent’s public positions (recent positions) are visible in the details overlay.",
+    "category": "War Room Agent Roster",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Earthquake with aftershocks impacting transport and shelters\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on any visible agent card in the left roster"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Agent Details\" overlay is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Positions\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"positions list\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Roster shows a valid status label on agent cards",
+    "description": "Verifies at least one agent card shows a visible status label matching the expected set (IDLE/SPEAKING/THINKING).",
+    "category": "War Room Agent Roster",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Wildfire spreading toward residential areas with blocked roads\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent card\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"IDLE\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"%\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Switch agent selection updates the details overlay content",
+    "description": "Verifies clicking a different agent changes the details overlay to reflect the newly selected agent.",
+    "category": "War Room Agent Roster",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Chemical spill near a river affecting drinking water\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"AGENTS\" to be visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible agent card in the left roster"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Agent Details\" overlay is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on a different visible agent card in the left roster"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Agent Details\" overlay is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent name\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "Assembling state shows loading/placeholder roster before agents fully appear",
+    "description": "Verifies that during bootstrapping, the war room shows an assembling/briefing state and agent roster is not fully populated yet.",
+    "category": "War Room Agent Roster",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Simultaneous transit strike and severe weather causing city gridlock\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster placeholders\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for element \"agent card\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent card\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Agent cards reveal progressively as bootstrapping completes",
+    "description": "Verifies that agent cards appear over time (progressive reveal) while assembling finishes.",
+    "category": "War Room Agent Roster",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Port closure and supply chain disruption causing food shortages\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for element \"agent card\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent card\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for another \"agent card\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent card\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "Summon agent successfully and see it added to the roster",
+    "description": "Verifies the chairman can summon a new agent and it appears in the agent roster after asynchronous generation completes.",
+    "category": "Summon Agent",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Cybersecurity Expert\" into the role description input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"SUMMON\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"GENERATING\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Cybersecurity Expert\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Cancel summon agent from modal without creating a new agent",
+    "description": "Verifies the chairman can open the summon modal and cancel/close it without adding a new agent.",
+    "category": "Summon Agent",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Cancel\" button in the summon modal"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC017",
+    "title": "Summon agent input validation: empty role description is rejected",
+    "description": "Verifies the summon modal prevents submitting when the role description is empty and shows a visible validation message or disabled submit state.",
+    "category": "Summon Agent",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"SUMMON\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"role\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"required\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC018",
+    "title": "Summon agent with long role description is accepted and begins generating",
+    "description": "Verifies a long, descriptive role request can be submitted and the UI transitions to a generating state.",
+    "category": "Summon Agent",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Senior critical infrastructure incident response strategist specializing in power grid cyber-physical attacks\" into the role description input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"SUMMON\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"GENERATING\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC019",
+    "title": "Summon agent failure shows error with retry or cancel options",
+    "description": "Verifies when agent generation fails, the modal shows an \"Unable to summon agent\" error and provides a visible retry/cancel action.",
+    "category": "Summon Agent",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Satellite Communications Specialist\" into the role description input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"SUMMON\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unable to summon agent\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Retry\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Cancel\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC020",
+    "title": "Retry after summon failure transitions back to generating state",
+    "description": "Verifies the retry option after a summon error re-submits the request and returns the modal to a generating state.",
+    "category": "Summon Agent",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Supply Chain Disruption Analyst\" into the role description input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"SUMMON\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unable to summon agent\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Retry\" button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"GENERATING\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC021",
+    "title": "Close summon modal using Escape key",
+    "description": "Verifies the summon modal can be dismissed via the Escape key without breaking the war room UI.",
+    "category": "Summon Agent",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Click on the primary call-to-action to create/start a new session from the landing page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"+ SUMMON AGENT\" button at the bottom of the agent panel"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press \"Escape\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Summon Agent modal\" is not visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent roster\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC022",
+    "title": "Submit a free-text chairman command using the Send button",
+    "description": "Verifies clicking Send submits the command and the command appears in the feed.",
+    "category": "Chairman Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Insider threat suspected in financial reporting team\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room UI to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"command bar at the bottom\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Provide an executive summary in 3 bullet points.\" into the command bar at the bottom"
+      },
+      {
+        "type": "action",
+        "description": "Click on the send button in the command bar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"[CMD] Provide an executive summary in 3 bullet points.\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC023",
+    "title": "PAUSE structural command shows paused session UI state",
+    "description": "Verifies issuing the PAUSE structural command triggers a visible paused state in the war room UI.",
+    "category": "Chairman Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Chemical spill near a major transit hub\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room UI to appear"
+      },
+      {
+        "type": "action",
+        "description": "Type \"PAUSE\" into the command bar at the bottom"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Paused\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC024",
+    "title": "END SESSION structural command ends the session visibly",
+    "description": "Verifies END SESSION causes a visible session-ended state or prevents further interaction in the war room UI.",
+    "category": "Chairman Command Bar",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Hostile takeover rumor impacts stock price\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room UI to appear"
+      },
+      {
+        "type": "action",
+        "description": "Type \"END SESSION\" into the command bar at the bottom"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Session ended\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC025",
+    "title": "Command bar remains available and usable after scrolling the feed",
+    "description": "Verifies the footer command bar is persistent and still accepts input after scrolling through the war room content.",
+    "category": "Chairman Command Bar",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Cyber incident affecting airline operations\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room UI to appear"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the top of the crisis feed area"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"command bar at the bottom\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Type \"List immediate containment actions.\" into the command bar at the bottom"
+      },
+      {
+        "type": "action",
+        "description": "Press Enter"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"[CMD] List immediate containment actions.\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC026",
+    "title": "End session successfully and exit back to landing page",
+    "description": "Verifies the chairman can end a war room session, see termination UI states, and exit to the landing page.",
+    "category": "End Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ASSEMBLING\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CONFIRM?\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      }
+    ]
+  },
+  {
+    "id": "TC027",
+    "title": "Termination overlay appears after confirming end session",
+    "description": "Verifies the terminating loading overlay is shown immediately after confirming end session.",
+    "category": "End Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CONFIRM?\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"TERMINATING SESSION\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC028",
+    "title": "After-action modal appears after session termination",
+    "description": "Verifies the session terminated modal is displayed and contains the expected actions.",
+    "category": "End Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SESSION TERMINATED\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"EXIT ROOM\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC029",
+    "title": "Exit Room returns to landing page after termination",
+    "description": "Verifies clicking EXIT ROOM from the terminated modal returns the user to the landing page.",
+    "category": "End Session",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SESSION TERMINATED\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"EXIT ROOM\""
+      }
+    ]
+  },
+  {
+    "id": "TC030",
+    "title": "Cancel end session from confirmation prompt (NO) keeps session active",
+    "description": "Verifies choosing NO at the confirmation prompt does not terminate the session and returns to active war room state.",
+    "category": "End Session",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CONFIRM?\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"NO\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC031",
+    "title": "Terminate overlay does not persist indefinitely without resolution",
+    "description": "Verifies the terminating overlay eventually resolves to either the terminated modal or an error state.",
+    "category": "End Session",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"TERMINATING SESSION\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for \"SESSION TERMINATED\" or \"Unable to terminate session\" to appear"
+      }
+    ]
+  },
+  {
+    "id": "TC032",
+    "title": "End session button is not usable after session is already terminated",
+    "description": "Verifies that once the terminated modal is shown, the user cannot re-trigger termination from the underlying UI.",
+    "category": "End Session",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the main crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"War Room\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the red \"END SESSION\" button in the top command bar"
+      },
+      {
+        "type": "action",
+        "description": "Click \"YES\" to confirm"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"SESSION TERMINATED\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CONFIRM?\" is not visible"
+      }
+    ]
+  },
+  {
+    "id": "TC033",
+    "title": "Crisis Board shows core sections after session is assembled",
+    "description": "Verifies the Crisis Board center panel is visible and contains the expected sections once the war room session finishes bootstrapping.",
+    "category": "Crisis Board",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"City-wide power grid failure with civil unrest\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"AGREED DECISIONS\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"OPEN CONFLICTS\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CRITICAL INTEL\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC034",
+    "title": "Agreed decisions list displays items with timestamps",
+    "description": "Verifies the Crisis Board shows at least one agreed decision and that a timestamp is visible for a decision item.",
+    "category": "Crisis Board",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Major chemical spill near downtown with evacuations\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"AGREED DECISIONS\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"an agreed decision item\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"a timestamp shown next to an agreed decision\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC035",
+    "title": "Open conflicts section renders and shows conflicts when present",
+    "description": "Verifies the Open Conflicts section is visible and can display conflict items between agents when they exist.",
+    "category": "Crisis Board",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Border incident with conflicting intelligence reports\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"OPEN CONFLICTS\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"an open conflict item\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent names shown within an open conflict item\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC036",
+    "title": "Critical intel section renders and shows intel items when present",
+    "description": "Verifies the Critical Intel section is visible and can display intel items generated during the simulation.",
+    "category": "Crisis Board",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Coordinated cyberattack disrupting hospitals\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CRITICAL INTEL\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"a critical intel item\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"a timestamp or time label shown for a critical intel item\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC037",
+    "title": "Expand a decision item to view details (if supported)",
+    "description": "Verifies a decision item can be expanded to reveal additional details when the UI supports expansion.",
+    "category": "Crisis Board",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Wildfire approaching suburbs with limited resources\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"AGREED DECISIONS\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible agreed decision item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"expanded decision details panel or expanded decision content\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC038",
+    "title": "Expand a critical intel item to view details (if supported)",
+    "description": "Verifies a critical intel item can be expanded to show more context when the UI supports expansion.",
+    "category": "Crisis Board",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to \"/\""
+      },
+      {
+        "type": "action",
+        "description": "Type \"Severe water contamination detected in municipal supply\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the war room page content to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CRITICAL INTEL\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible critical intel item"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"expanded intel details panel or expanded intel content\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC039",
+    "title": "Crisis Feed renders and is visible in the War Room UI",
+    "description": "Verifies the Crisis Feed panel is present and shows feed content area in an active session.",
+    "category": "Crisis Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: city-wide power outage with escalating civil unrest\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Assembling\" to disappear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Crisis Feed\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"feed\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC040",
+    "title": "Crisis Feed items display timestamp, source, and message text",
+    "description": "Verifies at least one feed item shows the expected visible metadata (timestamp/source/text).",
+    "category": "Crisis Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: chemical spill near a major highway; emergency services overwhelmed\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the War Room screen to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Crisis Feed\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"timestamp\" is visible in the feed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"source\" (agent/system name) is visible in the feed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"message\" (feed text content) is visible in the feed"
+      }
+    ]
+  },
+  {
+    "id": "TC041",
+    "title": "New feed items appear at the top as events arrive",
+    "description": "Verifies that new items are added to the top of the feed while the session runs.",
+    "category": "Crisis Feed",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: wildfire spreading rapidly; evacuation orders in multiple zones\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the War Room screen to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Crisis Feed\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"top feed item\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for a new feed item to arrive in the feed"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the text content of the top feed item has changed"
+      }
+    ]
+  },
+  {
+    "id": "TC042",
+    "title": "Crisis Feed shows offline placeholder when feed is unavailable (if it occurs)",
+    "description": "Verifies that when the feed becomes unavailable, the UI presents an offline/unavailable placeholder instead of silently failing.",
+    "category": "Crisis Feed",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: major flood affecting critical infrastructure; communications degraded\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the War Room screen to appear"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the feed to finish initial loading"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify either the feed items are visible or text \"Feed unavailable\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that if text \"Feed unavailable\" is visible, an element \"Retry\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC043",
+    "title": "Retry reconnect restores the Crisis Feed after an unavailable state (if reachable)",
+    "description": "Verifies the Retry action (when shown) leads to the feed becoming available and displaying items again.",
+    "category": "Crisis Feed",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: earthquake with aftershocks; emergency operations center overloaded\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the War Room screen to appear"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Feed unavailable\" to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Retry\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on \"Retry\""
+      },
+      {
+        "type": "action",
+        "description": "Wait for the feed to load"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"timestamp\" is visible in the feed"
+      }
+    ]
+  },
+  {
+    "id": "TC044",
+    "title": "Crisis Feed remains readable and stable while other War Room content updates",
+    "description": "Verifies the feed stays visible and continues updating without disappearing while the simulation runs.",
+    "category": "Crisis Feed",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Test crisis: mass transit derailment; conflicting reports from multiple agencies\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the button to create/start the session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for the War Room screen to appear"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Crisis Feed\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for new feed items to arrive"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Crisis Feed\" is still visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one new feed message text is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC045",
+    "title": "Verify pods display multiple agent statuses (thinking/speaking/idle) after session bootstraps",
+    "description": "Verifies that after the war room loads, the pod strip shows agent pods with visible status indicators.",
+    "category": "Agent Voice Pods",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Coordinated cyberattack on transit and power grids; stabilize operations and communicate with the public.\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one pod shows a visible status label or indicator such as \"Thinking\" or \"Speaking\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one pod shows a visible idle/inactive state indicator (no active speaking indicator)"
+      }
+    ]
+  },
+  {
+    "id": "TC046",
+    "title": "Open a pod and verify detailed view shows transcript snippets and trust score",
+    "description": "Verifies clicking an agent pod opens a detailed pod view containing recent transcript snippets and a trust score.",
+    "category": "Agent Voice Pods",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Chemical spill near a river; coordinate evacuation, containment, and media response.\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on the first visible agent pod"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"detailed pod view\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Trust\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"recent transcript\" or \"transcript snippets\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC047",
+    "title": "Verify pod shows a transcript snippet preview in compact mode",
+    "description": "Verifies that at least one pod in the bottom strip displays a short transcript snippet preview (compact view).",
+    "category": "Agent Voice Pods",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Major storm making landfall; manage resource allocation and emergency communications.\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify at least one agent pod shows visible short transcript text (a snippet)"
+      }
+    ]
+  },
+  {
+    "id": "TC048",
+    "title": "After chairman interrupt, verify chairman transcript is visible and routed to the intended agent",
+    "description": "Verifies that the chairman message/transcript appears and is associated with the intended agent after an interrupt.",
+    "category": "Agent Voice Pods",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Explosive device threat in a subway; coordinate evacuation, bomb squad, and public messaging.\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on an agent pod to open the detailed pod view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"recent transcript\" or \"transcript snippets\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the chairman \"Interrupt\" or \"Send\" control targeting this agent"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Chairman\" is visible within the transcript area for this agent"
+      }
+    ]
+  },
+  {
+    "id": "TC049",
+    "title": "Close detailed pod view and verify the pod strip remains visible and usable",
+    "description": "Verifies a user can exit the detailed pod view and continue seeing the bottom pod strip.",
+    "category": "Agent Voice Pods",
+    "priority": "Low",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Type \"Supply chain disruption causing food shortages; coordinate logistics and public advisories.\" into the crisis description field"
+      },
+      {
+        "type": "action",
+        "description": "Click the \"Create\" or \"Start\" session button"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click on an agent pod to open the detailed pod view"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"detailed pod view\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Press Escape"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"agent voice pods\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC050",
+    "title": "Right Panel shows key intelligence summary metrics in an active session",
+    "description": "Verifies the right sidebar displays the core intelligence summary labels for the session.",
+    "category": "Right Panel Intelligence",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Describe\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Agents Active\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Agents Active\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Session Health\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC051",
+    "title": "Right Panel lists all intelligence summary items (counts + health)",
+    "description": "Verifies the right panel includes all expected intelligence summary items: Agents Active, Conflicts Open, Decisions Locked, Intel Items, Session Health.",
+    "category": "Right Panel Intelligence",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Agents Active\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Agents Active\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Conflicts Open\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Decisions Locked\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Intel Items\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC052",
+    "title": "Right Panel renders Agent Trust Scores as percentages",
+    "description": "Verifies agent trust is displayed as visible percentage values in the right panel.",
+    "category": "Right Panel Intelligence",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Trust\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Trust\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"%\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Agent\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC053",
+    "title": "Right Panel shows Crisis Posture axes labels",
+    "description": "Verifies the crisis posture section is present and includes the expected axes labels.",
+    "category": "Right Panel Intelligence",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Crisis Posture\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Crisis Posture\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Public Exposure\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Legal Exposure\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Internal Stability\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC054",
+    "title": "Right Panel shows Resolution Score with trend and contributors section",
+    "description": "Verifies the resolution score section renders with a trend indicator and a contributors area/label.",
+    "category": "Right Panel Intelligence",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Resolution\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Resolution\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Score\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Trend\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Contributors\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC055",
+    "title": "Right Panel remains visible and readable after scrolling the war room content",
+    "description": "Verifies the right intelligence panel stays accessible after the user scrolls within the war room view.",
+    "category": "Right Panel Intelligence",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Agents Active\" to be visible"
+      },
+      {
+        "type": "action",
+        "description": "Scroll to the bottom of the page"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Agents Active\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Session Health\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC056",
+    "title": "Right Panel shows loading placeholders before intelligence content appears",
+    "description": "Verifies that the intelligence panel shows a visible loading state before the final intelligence values are rendered.",
+    "category": "Right Panel Intelligence",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click on the control to create/start a new session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for text \"Agents Active\" to be visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Agents Active\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Right panel intelligence section\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC057",
+    "title": "Top Command Bar displays core elements on an active war room session",
+    "description": "Verifies the top command bar shows the crisis title, UTC time, mic indicator, LIVE badge, threat level, and countdown timer.",
+    "category": "Top Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Assembling\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Top Command Bar\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"LIVE\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Threat level\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Countdown\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC058",
+    "title": "Crisis title expands to show details from the top command bar",
+    "description": "Verifies the crisis title in the top bar can be clicked to expand and reveal additional details such as domain and brief.",
+    "category": "Top Command Bar",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Top Command Bar\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click the crisis title in the top command bar"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Domain\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Brief\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC059",
+    "title": "UTC time is visible and updates over time",
+    "description": "Verifies the UTC time is visible in the top bar and changes after waiting a couple seconds.",
+    "category": "Top Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"UTC\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"UTC time\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for 2 seconds"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"UTC time\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC060",
+    "title": "Mic status indicator and LIVE badge are both present",
+    "description": "Verifies the mic status indicator (ACTIVE/MUTED) is shown alongside the LIVE badge in the top bar.",
+    "category": "Top Command Bar",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"LIVE\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Mic status\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ACTIVE\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"MUTED\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC061",
+    "title": "Threat level badge displays one of the expected states",
+    "description": "Verifies the threat level badge is visible and shows one of the allowed labels.",
+    "category": "Top Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Threat level\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CONTAINED\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"ELEVATED\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"CRITICAL\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC062",
+    "title": "Countdown timer is visible and decreases after a short wait",
+    "description": "Verifies the session countdown timer is visible and appears to update over time.",
+    "category": "Top Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Countdown\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Countdown timer value\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Wait for 2 seconds"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"Countdown timer value\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC063",
+    "title": "UPDATE DOCUMENT is disabled while required draft sections are incomplete",
+    "description": "Verifies UPDATE DOCUMENT cannot be used while the system is still processing required inputs, and shows the expected unavailable messaging.",
+    "category": "Top Command Bar",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"UPDATE DOCUMENT\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"UPDATE DOCUMENT\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Unavailable until draft sections complete\" is visible"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"UPDATE DOCUMENT\" is visible"
+      }
+    ]
+  },
+  {
+    "id": "TC064",
+    "title": "END SESSION control is present and prompts/blocks accidental termination in the UI",
+    "description": "Verifies the END SESSION control is visible and the UI shows a clear confirmation or warning before terminating the session.",
+    "category": "Top Command Bar",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to /"
+      },
+      {
+        "type": "action",
+        "description": "Fill a crisis description into the crisis input field"
+      },
+      {
+        "type": "action",
+        "description": "Click the button to create/start the session"
+      },
+      {
+        "type": "assertion",
+        "description": "Verify element \"END SESSION\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"END SESSION\""
+      },
+      {
+        "type": "assertion",
+        "description": "Verify text \"Are you sure\" is visible"
+      },
+      {
+        "type": "action",
+        "description": "Click \"Cancel\""
+      }
+    ]
+  }
+]

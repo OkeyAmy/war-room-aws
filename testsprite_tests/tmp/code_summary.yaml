@@ -1,0 +1,30 @@
+version: "2"
+type: frontend
+tech_stack:
+  - react
+  - nextjs
+  - tailwindcss
+  - typescript
+routes:
+  - path: /
+    file: src/app/page.tsx
+    auth_required: false
+    description: Crisis room landing and active session page
+features:
+  - name: War Room Session
+    description: Start and monitor an active crisis session
+    files:
+      - src/app/page.tsx
+    entry_route: /
+    user_interactions:
+      - Fill crisis scenario field
+      - Fill chairman name
+      - Click Assembly Team button
+      - Interact with crisis board
+      - Read crisis feed
+      - View agent details
+    api_calls:
+      - method: POST
+        endpoint: /api/sessions
+    auth_required: false
+known_limitations: []
